@@ -27,8 +27,22 @@ async function getUser(req, res) {
     res.status(500).json({ error: "Failed to fetch users" });
   }
 }
+async function findUser(req, res) {
+  try {
+    const { id } = req.params;
+
+    const user = await User.findById(id);
+    if (!user) {
+      return res.status(404).json({ error: "User not found" });
+    }
+    res.status(200).json(user);
+  } catch (error) {
+    res.status(500).json({ error: "Failed to fetch user" });
+  }
+}
 
 module.exports = {
   createUser,
   getUser,
+  findUser,
 };
